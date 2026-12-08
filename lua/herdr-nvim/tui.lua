@@ -32,6 +32,14 @@ function M.agents(exec)
   return out
 end
 
+-- Moves the TUI's focus to the agent's pane.
+function M.focus(pane_id, exec)
+  exec = exec or exec_mod.default_exec
+  local r = exec({ "herdr", "agent", "focus", pane_id })
+  if r.code ~= 0 then return false, failure("herdr agent focus", r) end
+  return true
+end
+
 function M.send(pane_id, text, submit, exec)
   exec = exec or exec_mod.default_exec
   local argv, name = { "herdr", "pane", "send-text", pane_id, text }, "herdr pane send-text"

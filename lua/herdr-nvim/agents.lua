@@ -2,7 +2,8 @@
 -- `tui.lua` (the herdr TUI's `herdr` CLI) or `hc.lua` (every nvim in a Herdr
 -- app terminal). Each backend lists agents as
 --   { pane_id, same_tab, kind, status, cwd, title }
--- and sends with `send(pane_id, text, submit, exec)`.
+-- sends with `send(pane_id, text, submit, exec)`, and focuses with
+-- `focus(pane_id, exec)`.
 local exec_mod = require("herdr-nvim.exec")
 
 local M = {}
@@ -22,6 +23,11 @@ end
 -- at its cursor. true, or false and an error.
 function M.send(pane_id, text, opts, exec)
   return backend().send(pane_id, text, (opts or {}).submit == true, exec)
+end
+
+-- Moves the focus to the agent's pane. true, or false and an error.
+function M.focus(pane_id, exec)
+  return backend().focus(pane_id, exec)
 end
 
 -- Resolve the one agent to target without a picker, or nil when it's ambiguous.
