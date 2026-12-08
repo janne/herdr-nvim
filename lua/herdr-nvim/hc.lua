@@ -108,6 +108,17 @@ function M.agents(exec)
   return out
 end
 
+-- Moves the window's focus to the agent's terminal: the app's `pane.focus`
+-- (hc has no focus of its own; the terminal ids are the app's). On a remote
+-- machine without `herdr-app` this fails, and the caller only warns.
+function M.focus(terminal, exec)
+  exec = exec or exec_mod.default_exec
+  local app = vim.env.HERDR_APP_BIN
+  local r = exec({ app and app ~= "" and app or "herdr-app", "do", "pane.focus", "--terminal", terminal })
+  if r.code ~= 0 then return false, failure("herdr-app do pane.focus", r) end
+  return true
+end
+
 function M.send(terminal, text, submit, exec)
   if not submit then return M.paste(terminal, text) end
   exec = exec or exec_mod.default_exec
